@@ -1,0 +1,321 @@
+/* Super Admin Dashboard */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.sa-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #0d0d14;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #e2e8f0;
+}
+
+/* ── Sidebar ── */
+.sa-sidebar {
+  width: 240px;
+  background: #13131f;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+}
+
+.sa-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.sa-sidebar-logo span { font-size: 28px; }
+.sa-sidebar-logo h2 { font-size: 16px; font-weight: 700; color: #fff; }
+
+.sa-nav {
+  flex: 1;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sa-nav-item {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sa-nav-item:hover, .sa-nav-item.active {
+  background: rgba(139,92,246,0.15);
+  color: #a78bfa;
+}
+
+.sa-sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.sa-sidebar-footer p { font-size: 11px; color: rgba(255,255,255,0.3); margin-bottom: 4px; }
+.sa-sidebar-footer strong { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+/* ── Main Area ── */
+.sa-main {
+  margin-left: 240px;
+  flex: 1;
+  padding: 36px 40px;
+}
+
+.sa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.sa-header h1 { font-size: 28px; font-weight: 700; color: #fff; }
+.sa-header p { color: rgba(255,255,255,0.4); font-size: 14px; margin-top: 4px; }
+
+/* ── Banners ── */
+.sa-success-banner {
+  background: rgba(16,185,129,0.15);
+  border: 1px solid rgba(16,185,129,0.4);
+  color: #6ee7b7;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.sa-error-banner {
+  background: rgba(239,68,68,0.15);
+  border: 1px solid rgba(239,68,68,0.4);
+  color: #fca5a5;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* ── Stats ── */
+.sa-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.sa-stat-card {
+  background: #13131f;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sa-stat-icon { font-size: 32px; }
+
+.sa-stat-card p { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+.sa-stat-card h3 { font-size: 28px; font-weight: 700; color: #fff; }
+
+/* ── Table Card ── */
+.sa-table-card {
+  background: #13131f;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.sa-loading, .sa-empty {
+  padding: 60px;
+  text-align: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 15px;
+}
+
+.sa-empty { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+.sa-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sa-table th {
+  background: rgba(255,255,255,0.04);
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255,255,255,0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.sa-table td {
+  padding: 16px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.75);
+}
+
+.sa-table tr:last-child td { border-bottom: none; }
+.sa-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.sa-badge-subdomain {
+  background: rgba(139,92,246,0.15);
+  color: #a78bfa;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.sa-badge-db {
+  background: rgba(59,130,246,0.12);
+  color: #93c5fd;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.sa-status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sa-status-badge.active { background: rgba(16,185,129,0.15); color: #34d399; }
+.sa-status-badge.inactive { background: rgba(239,68,68,0.12); color: #f87171; }
+
+/* ── Buttons ── */
+.sa-add-btn {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.sa-add-btn:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
+.sa-add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.sa-toggle-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.sa-toggle-btn.deactivate { background: rgba(239,68,68,0.15); color: #f87171; }
+.sa-toggle-btn.activate { background: rgba(16,185,129,0.15); color: #34d399; }
+.sa-toggle-btn:hover { opacity: 0.8; }
+
+/* ── Modal ── */
+.sa-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  backdrop-filter: blur(4px);
+}
+
+.sa-modal {
+  background: #1a1a2e;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+}
+
+.sa-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.sa-modal-header h2 { font-size: 20px; font-weight: 700; color: #fff; }
+
+.sa-modal-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.sa-modal-close:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+.sa-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sa-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sa-form-group label { color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; }
+.sa-form-group small { color: rgba(255,255,255,0.25); font-size: 12px; }
+
+.sa-form-group input {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sa-form-group input:focus { border-color: rgba(139,92,246,0.7); }
+.sa-form-group input::placeholder { color: rgba(255,255,255,0.25); }
+
+.sa-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.sa-cancel-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sa-cancel-btn:hover { background: rgba(255,255,255,0.1); }
